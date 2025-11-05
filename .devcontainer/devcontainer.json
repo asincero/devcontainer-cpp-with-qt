@@ -1,0 +1,39 @@
+{
+    "name": "devcontainer-cpp+qt",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": ".."
+    },
+    "remoteUser": "tech",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools",
+                "ms-vscode.cmake-tools",
+                "twxs.cmake",
+                "ms-vscode.cpptools-extension-pack"
+            ],
+            "settings": {
+                "cmake.generator": "Ninja",
+                "cmake.configureOnOpen": true,
+                "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
+            }
+        }
+    },
+    "runArgs": [
+        // forward X11 so Qt GUIs can show on the host
+        "--env=DISPLAY",
+        "--volume=/tmp/.X11-unix:/tmp/.X11-unix:rw"
+    ],
+    "mounts": [
+        // optional: persist ccache between rebuilds
+        "source=qt-ccache,target=/home/tech/.cache/ccache,type=volume"
+    ],
+    "forwardPorts": [
+        8080
+    ],
+    "postCreateCommand": "sudo ldconfig",
+    "features": {
+    }
+}
+
